@@ -377,6 +377,21 @@
       };
     }
 
+    if (typeof Window_ScrollText !== "undefined") {
+      var _HT_WST_refresh = Window_ScrollText.prototype.refresh;
+      Window_ScrollText.prototype.refresh = function () {
+        if (this._text && this.contents) {
+          this.resetFontSettings();
+          var pad = typeof this.baseTextRect === "function" ?
+            this.contentsWidth() - this.baseTextRect().width :
+            (typeof this.textPadding === "function" ? this.textPadding() : 6) * 2;
+          var maxWidth = this._htWrapWidth(this.contentsWidth() - pad);
+          this._text = this._htWrapText(this.convertEscapeCharacters(this._text), maxWidth);
+        }
+        _HT_WST_refresh.call(this);
+      };
+    }
+
     var _HT_BL_addText = Window_BattleLog.prototype.addText;
     Window_BattleLog.prototype.addText = function (text) {
       if (text && this.contents) {

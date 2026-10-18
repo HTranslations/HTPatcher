@@ -284,7 +284,7 @@ func patchCommands(commands []*rpgmaker.EventCommand, patchInfo *domain.PatchInf
 
 			if translation, ok := util.DictLookup(dict, km, "message", fullText); ok {
 				setHTOriginal(&scrollingCommands[0].Extras, "parameters[0]", fullText)
-				scrollingCommands[0].Parameters[0] = util.Wrap(util.NoNewline(translation), patchInfo.Config.WrapWidth)
+				scrollingCommands[0].Parameters[0] = util.Wrap(translation, patchInfo.Config.WrapWidth)
 				// Only keep the first command
 				for k := (commandIndex - len(scrollingCommands) + 2); k <= commandIndex; k++ {
 					commandsToDelete = append(commandsToDelete, k)
