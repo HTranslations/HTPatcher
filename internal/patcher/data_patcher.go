@@ -145,13 +145,18 @@ func patchItems(data []byte, patchInfo *domain.PatchInfo) ([]byte, error) {
 	km := patchInfo.Config.KeyMode
 	dict := patchInfo.Dictionary
 
+	noteTransform := util.NoNewline
+	if patchInfo.Config.KeepNoteNewlines {
+		noteTransform = nil
+	}
+
 	for _, item := range items {
 		if item == nil {
 			continue
 		}
 		patchTextField(&item.Name, &item.Extras, "name", dict, km, "item_name", nil)
 		patchTextField(&item.Description, &item.Extras, "description", dict, km, "item_description", wrapNoNewline(patchInfo.Config.WrapWidth))
-		patchTextField(&item.Note, &item.Extras, "note", dict, km, "item_note", util.NoNewline)
+		patchTextField(&item.Note, &item.Extras, "note", dict, km, "item_note", noteTransform)
 	}
 
 	return json.Marshal(items)

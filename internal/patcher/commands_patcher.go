@@ -14,7 +14,21 @@ import (
 
 // patchVariableValue handles translation of variable assignment values
 // Supports double-quoted strings, single-quoted strings, and single-quoted JSON arrays
+// Whitespace around the quoted value (e.g. " 'text'") is kept as it is
 func patchVariableValue(value string, dictionary map[string]string, keyMode string) string {
+	trimmed := strings.TrimSpace(value)
+	if trimmed == value {
+		return patchQuotedVariableValue(value, dictionary, keyMode)
+	}
+	start := strings.Index(value, trimmed)
+	patched := patchQuotedVariableValue(trimmed, dictionary, keyMode)
+	if patched == trimmed {
+		return value
+	}
+	return value[:start] + patched + value[start+len(trimmed):]
+}
+
+func patchQuotedVariableValue(value string, dictionary map[string]string, keyMode string) string {
 	// Handle double-quoted strings: "text"
 	if strings.HasPrefix(value, "\"") && strings.HasSuffix(value, "\"") {
 		s := value[1 : len(value)-1]

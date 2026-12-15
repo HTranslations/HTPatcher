@@ -24,6 +24,7 @@ type Config struct {
 	DynamicWrapWidth    bool               `json:"dynamicWrapWidth"`
 	Locale              string             `json:"locale"`
 	CommandPatchScript  string             `json:"commandPatchScript"`
+	KeepNoteNewlines    bool               `json:"keepNoteNewlines"`
 }
 
 // PluginToPatch defines how to patch a specific plugin
